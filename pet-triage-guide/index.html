@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Triage Guide</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>Pet Triage Guide</h1>
+  </header>
+
+  <main id="app-container">
+    <div class="card" id="disclaimer-view">
+      <h2>Important Safety Information</h2>
+      <div class="disclaimer-box">
+        <strong>Disclaimer:</strong> This tool is meant to help assess urgency and does <em>not</em> provide a medical diagnosis. Rule-based logic cannot replace professional veterinary care. 
+        If you feel your pet is experiencing an emergency, do not wait—contact a veterinarian immediately.
+      </div>
+      <button class="btn" id="btn-accept">I Understand & Agree</button>
+    </div>
+
+    <div class="card hidden" id="intake-wizard">
+      <div class="stepper" id="stepper">
+        <div class="step active" data-step="1">1</div>
+        <div class="step" data-step="2">2</div>
+        <div class="step" data-step="3">3</div>
+      </div>
+
+      <!-- Step 1: Pet Info -->
+      <div id="step-1">
+        <h2>About Your Pet</h2>
+        <p>Is this for a dog or a cat?</p>
+        <div class="options-grid">
+          <label class="option-card" id="species-dog">
+            <input type="radio" name="species" value="dog"> Dog
+          </label>
+          <label class="option-card" id="species-cat">
+            <input type="radio" name="species" value="cat"> Cat
+          </label>
+        </div>
+
+        <p>What is your pet's age?</p>
+        <div class="options-grid">
+           <label class="option-card">
+            <input type="radio" name="age-group" value="baby"> Puppy / Kitten (< 6 months)
+          </label>
+          <label class="option-card">
+            <input type="radio" name="age-group" value="adult"> Adult
+          </label>
+           <label class="option-card">
+            <input type="radio" name="age-group" value="senior"> Senior
+          </label>
+        </div>
+        <div class="flex-buttons">
+          <button class="btn" id="btn-next-1">Next Step</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Symptoms -->
+      <div id="step-2" class="hidden">
+        <h2>Primary Symptom</h2>
+        <p>Select the symptom that concerns you the most.</p>
+        <select id="symptom-select" class="form-input">
+          <option value="" disabled selected>Select a symptom...</option>
+          <!-- Populated by JS -->
+        </select>
+        
+        <h2>Additional Details</h2>
+        <p>How long has this been occurring?</p>
+        <div class="options-grid">
+           <label class="option-card">
+            <input type="radio" name="duration" value="hours"> Just started (hours)
+          </label>
+          <label class="option-card">
+            <input type="radio" name="duration" value="day"> < 24 Hours
+          </label>
+           <label class="option-card">
+            <input type="radio" name="duration" value="days"> Multiple Days
+          </label>
+        </div>
+
+        <p>Severity/Pain Level:</p>
+         <div class="options-grid">
+           <label class="option-card">
+            <input type="radio" name="severity" value="mild"> Mild / Acting Normal
+          </label>
+          <label class="option-card">
+            <input type="radio" name="severity" value="moderate"> Moderate / Lethargic
+          </label>
+           <label class="option-card">
+            <input type="radio" name="severity" value="severe"> Severe / Very Painful
+          </label>
+        </div>
+        <div class="flex-buttons">
+          <button class="btn btn-secondary" id="btn-back-2">Back</button>
+          <button class="btn" id="btn-next-2">Evaluate</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Triage Result View -->
+    <div class="card hidden" id="result-view">
+      <div class="result-container" id="result-content">
+        <!-- Rendered dynamically -->
+      </div>
+      <button class="btn btn-secondary" id="btn-restart">Start Over</button>
+    </div>
+
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/triageLogic.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

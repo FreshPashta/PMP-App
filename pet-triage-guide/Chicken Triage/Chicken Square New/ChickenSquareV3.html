@@ -1,0 +1,1362 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.5">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Chicken Square&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="icon" type="image/png" href="logo.png" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--bg-color: #121212;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--surface-color: #1e1e1e;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--surface-light: #2c2c2c;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--surface-lighter: #353535;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--text-primary: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--text-secondary: #b3b3b3;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--accent-color: #5d9cec;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--accent-hover: #4a89dc;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--accent-soft: rgba(93, 156, 236, 0.15);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--emergency: #ed5565;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--urgent: #fc6e51;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--monitor: #4fc1e9;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--routine: #a0d468;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--border-color: #333333;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--spacing-sm: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--spacing-md: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--spacing-lg: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--spacing-xl: 32px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--shadow: 0 8px 20px rgba(0,0,0,.18);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--maxw: 1080px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>* { box-sizing: border-box; margin: 0; padding: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html { scroll-behavior: smooth; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(180deg, #101010 0%, #151515 100%);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-primary);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.6;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding-bottom: 64px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1, h2, h3, h4 { margin-bottom: var(--spacing-sm); color: var(--text-primary); line-height: 1.2; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>p { margin-bottom: var(--spacing-md); color: var(--text-secondary); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ul { padding-left: 18px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>li { margin-bottom: 8px; color: var(--text-secondary); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>strong { color: var(--text-primary); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>a { color: var(--accent-color); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.container { max-width: var(--maxw); margin: 0 auto; padding: var(--spacing-md); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>nav {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: rgba(30, 30, 30, 0.94);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>backdrop-filter: blur(10px);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: sticky;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: 100;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid var(--border-color);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.nav-inner {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: var(--maxw);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow-x: auto;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>nav button {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-secondary);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 10px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>white-space: nowrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: var(--border-radius);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: all 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>nav button:hover { background-color: var(--surface-light); color: var(--text-primary); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>nav button.active { background-color: var(--surface-light); color: var(--accent-color); font-weight: 700; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.view { display: none; animation: fadeIn 0.25s ease; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.view.active { display: block; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--surface-color);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: var(--border-radius);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: var(--spacing-lg);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: var(--spacing-md);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border-color);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: var(--shadow);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.hero {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: 1.2fr 0.8fr;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: var(--spacing-md);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: stretch;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: var(--spacing-md);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.brand-lockup {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: var(--spacing-lg);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: var(--spacing-md);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.brand-copy { flex: 1 1 auto; min-width: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.brand-copy h1 { font-size: clamp(2.1rem, 4vw, 3.4rem); margin-bottom: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.lead { font-size: 1.02rem; max-width: 62ch; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.brand-logo {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 150px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 150px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>object-fit: cover;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface-light);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border-color);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex: 0 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.grid-2, .grid-3 { display: grid; gap: var(--spacing-md); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.button-row { display: flex; gap: var(--spacing-md); flex-wrap: wrap; margin-top: var(--spacing-md); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--accent-color);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 18px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: var(--border-radius);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: background-color 0.2s ease, transform 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn:hover { background-color: var(--accent-hover); transform: translateY(-1px); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn-secondary { background-color: var(--surface-light); color: var(--text-primary); border: 1px solid var(--border-color); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn-secondary:hover { background-color: var(--surface-lighter); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-md); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.form-group { margin-bottom: var(--spacing-md); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>label { display: block; margin-bottom: 7px; font-weight: 600; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>select {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--surface-light);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-primary);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border-color);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: var(--border-radius);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>appearance: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.checkbox-group { display: grid; gap: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.checkbox-label {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: flex-start;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--surface-light);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border-color);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: var(--border-radius);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: background-color 0.2s ease, border-color 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.checkbox-label:hover { background-color: #393939; border-color: #444; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; cursor: pointer; margin-top: 2px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.pill {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 7px 11px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface-light);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border-color);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-secondary);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.88rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.level-card { border-left: 6px solid var(--monitor); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.level-Emergency { border-left-color: var(--emergency); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.level-Urgent { border-left-color: var(--urgent); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.level-Soon { border-left-color: var(--monitor); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.level-Routine { border-left-color: var(--routine); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tag {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 5px 9px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.88rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tag-Emergency { background: rgba(237,85,101,0.18); color: var(--emergency); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tag-Urgent { background: rgba(252,110,81,0.18); color: var(--urgent); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tag-Soon { background: rgba(79,193,233,0.18); color: var(--monitor); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tag-Routine { background: rgba(160,212,104,0.18); color: var(--routine); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.alert {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: var(--spacing-md);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: var(--border-radius);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: var(--spacing-md);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: rgba(255,255,255,0.05);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-left: 4px solid var(--text-secondary);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.alert-warning { background-color: rgba(237,85,101,0.12); border-left-color: var(--emergency); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.alert-info { background-color: rgba(93,156,236,0.12); border-left-color: var(--accent-color); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.results-layout {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: 1.02fr 0.98fr;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: var(--spacing-md);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: start;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.diagnosis-list { display: grid; gap: 12px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.diagnosis-card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface-light);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border-color);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: var(--border-radius);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.diagnosis-head {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.confidence-chip {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--accent-soft);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--accent-color);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(93,156,236,.25);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 4px 9px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.78rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.score-track {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #262626;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.score-fill { height: 100%; background: linear-gradient(90deg, #4a89dc, #5d9cec); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.detail-box {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface-light);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border-color);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: var(--border-radius);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.section-heading { margin-top: var(--spacing-xl); margin-bottom: var(--spacing-md); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.history-item {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: var(--spacing-md);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid var(--border-color);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.history-item:last-child { border-bottom: none; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.history-meta {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.84rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-secondary);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.muted { color: var(--text-secondary); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.small { font-size: 0.92rem; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>footer {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-top: 1px solid var(--border-color);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-secondary);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>bottom: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: rgba(18,18,18,.96);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: 10;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media print {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>nav, footer, .btn, .no-print { display: none !important; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>body { background-color: white; color: black; padding: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.card, .alert, .diagnosis-card, .detail-box { border: 1px solid #ccc; box-shadow: none; background-color: transparent; break-inside: avoid; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>h1, h2, h3, h4, p, li, strong, span { color: black !important; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.view { display: none !important; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>#view-results.active { display: block !important; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 960px) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.hero, .results-layout, .grid-3 { grid-template-columns: 1fr; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 700px) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.grid-2, .form-grid, .detail-grid { grid-template-columns: 1fr; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.button-row { flex-direction: column; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.brand-lockup { align-items: flex-start; gap: 16px; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.brand-logo { width: 110px; height: 110px; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.card { padding: 18px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="nav-inner"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="nav-home" class="active" onclick="navigate('home')"&gt;Home&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="nav-symptom-checker" onclick="navigate('symptom-checker')"&gt;Symptom Checker&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="nav-results" onclick="navigate('results')"&gt;Results&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="nav-learn" onclick="navigate('learn')"&gt;Care &amp; Learning&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="nav-history" onclick="navigate('history')"&gt;History&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="nav-sources" onclick="navigate('sources')"&gt;Sources&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;main class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="view-home" class="view active"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="hero"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="brand-lockup"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="brand-copy"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h1&gt;Chicken Square&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p class="lead"&gt;A backyard chicken reference app designed just for you, Kaubs!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;img src="logo.png" alt="Chicken Square logo" class="brand-logo" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="button-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn" onclick="navigate('symptom-checker')"&gt;Start symptom checker&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn btn-secondary" onclick="navigate('learn')"&gt;Open learning center&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;What this does&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;li&gt;Separates broad respiratory disease from more specific patterns like HPAI / Newcastle, IBV, ILT, MG/MS, and coryza.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;li&gt;Uses age and bird type to shift diagnoses such as coccidiosis, avian encephalomyelitis, Marek’s, leukosis, and reproductive disorders.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;li&gt;Adds management issues like pasty butt, sour crop, vent gleet, parasites, frostbite, bullying, and bumblefoot.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 class="section-heading"&gt;How to use it&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grid-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;1. Enter details&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;li&gt;Select bird type and age.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;li&gt;Choose flock context and symptom combinations.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;li&gt;Use the additional signs that make one disease pattern different from another.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;2. Review ranking&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;li&gt;See urgency separately from likely differential patterns.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;li&gt;Read why a pattern ranked high.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;li&gt;See which clues matter most next.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;3. Learn and track&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;li&gt;Use the care library for general chicken education.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;li&gt;Keep browser-only history for repeat checks.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;li&gt;Print a result summary if needed.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="view-symptom-checker" class="view"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Symptom Checker&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Choose the signs that best match what you are seeing. This version relies much more on distinguishing features like green diarrhea, bubbly eye, foul-smelling facial discharge, gray eye, penguin stance, lash egg history, and bloody mucus.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grid-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Bird details&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="form-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;label for="birdType"&gt;Bird type&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;select id="birdType"&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;label for="birdAge"&gt;Approximate age&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;select id="birdAge"&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;label for="duration"&gt;How long has this been going on?&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;select id="duration"&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="form-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;label for="trajectory"&gt;Current trend&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;select id="trajectory"&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Flock context&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="checkbox-group" id="contextContainer"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grid-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Primary symptom groups&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="checkbox-group" id="categoryContainer"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Specific signs&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="checkbox-group" id="symptomContainer"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="button-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn" onclick="runAssessment()"&gt;Get assessment&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-secondary" onclick="resetChecker()"&gt;Reset&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="view-results" class="view"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Assessment Results&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;This page separates urgency from the ranked differential list so a high-risk case does not rely on only one top diagnosis.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="results-layout"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="resultsPrimary"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="resultsSecondary"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="button-row no-print"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-secondary" onclick="window.print()"&gt;Print&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn" onclick="navigate('symptom-checker')"&gt;Back to checker&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="view-learn" class="view"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Care &amp; Learning&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;This section keeps the app useful as a general chicken reference, not only a symptom triage tool.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="learnContent"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="view-history" class="view"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;History&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Assessments are stored only in this browser.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="historyList"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="button-row no-print"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn btn-secondary" onclick="clearHistory()"&gt;Clear history&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="view-sources" class="view"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Sources&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;These are the main sources used for the current care content, triage logic, and disease pattern matching in this version of the app.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grid-2" style="margin-top: 20px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a class="source-link card" href="https://www.aphis.usda.gov/livestock-poultry-disease/avian/defend-the-flock/signs-illness" target="_blank" rel="noopener noreferrer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;USDA APHIS — Defend the Flock: Signs of Illness&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="small"&gt;Core flock illness warning signs including sudden death, breathing changes, decreased egg production, swelling, purple discoloration, neurologic signs, and diarrhea.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a class="source-link card" href="https://www.aphis.usda.gov/livestock-poultry-disease/avian/virulent-newcastle" target="_blank" rel="noopener noreferrer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;USDA APHIS — Virulent Newcastle Disease&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="small"&gt;Used for severe respiratory and neurologic outbreak-style patterning such as torticollis, gasping, watery diarrhea, and high flock concern.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a class="source-link card" href="https://www.aphis.usda.gov/livestock-poultry-disease/avian/avian-influenza" target="_blank" rel="noopener noreferrer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;USDA APHIS — Avian Influenza&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="small"&gt;Used for avian influenza signs, flock-level concern logic, and the importance of sudden deaths, respiratory distress, and rapid spread.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a class="source-link card" href="https://www.aphis.usda.gov/livestock-poultry-disease/avian/defend-the-flock/resources/how-protect-your-flock-avian-influenza" target="_blank" rel="noopener noreferrer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;USDA APHIS — How to Protect Your Flock from Avian Influenza&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="small"&gt;Used for biosecurity, monitoring, and outbreak-response guidance referenced in the app.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a class="source-link card" href="https://www.merckvetmanual.com/exotic-and-laboratory-animals/backyard-poultry/common-infectious-diseases-in-backyard-poultry" target="_blank" rel="noopener noreferrer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Merck Veterinary Manual — Common Infectious Diseases in Backyard Poultry&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="small"&gt;Primary reference for disease group differentiation including Marek’s disease, avian encephalomyelitis, infectious bronchitis, fowlpox, leukosis, and colibacillosis context.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a class="source-link card" href="https://www.merckvetmanual.com/exotic-and-laboratory-animals/backyard-poultry/common-management-related-problems-in-backyard-poultry" target="_blank" rel="noopener noreferrer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Merck Veterinary Manual — Common Management-Related Problems in Backyard Poultry&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="small"&gt;Used for noninfectious and management-linked concerns such as trauma, flock management issues, and common backyard problem framing.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a class="source-link card" href="https://www.merckvetmanual.com/exotic-and-laboratory-animals/backyard-poultry/management-of-backyard-poultry" target="_blank" rel="noopener noreferrer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Merck Veterinary Manual — Management of Backyard Poultry&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="small"&gt;Used for general care, mixed-age flock considerations, heat stress, housing, and nutrition-related guidance.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a class="source-link card" href="https://www.merckvetmanual.com/poultry/mycoplasmosis/mycoplasma-gallisepticum-infection-in-poultry" target="_blank" rel="noopener noreferrer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Merck Veterinary Manual — Mycoplasma gallisepticum Infection in Poultry&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="small"&gt;Used for chronic respiratory disease and “bubbly eye” style pattern matching.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a class="source-link card" href="https://extension.umn.edu/poultry-health/avian-influenza-basics-noncommercial-poultry-flock-owners" target="_blank" rel="noopener noreferrer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;University of Minnesota Extension — Avian Influenza Basics for Noncommercial Poultry Flock Owners&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="small"&gt;Used for separation of new birds, wild bird exposure risk, and flock biosecurity practices.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/a&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a class="source-link card" href="https://extension.unh.edu/resource/brooding-and-caring-chicks" target="_blank" rel="noopener noreferrer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;UNH Extension — Brooding and Caring for Chicks&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="small"&gt;Used for chick care, brooder heat guidance, and young-bird education content.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;audio id="chickenSound" preload="auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;source src="chicken-cluck.mp3" type="audio/mpeg" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/audio&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;footer&gt;App by D.R.Boehmer&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const STORAGE_KEY = 'chicken_square_history_v5';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const APP = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>birdTypes: ['unknown', 'chick', 'growing bird', 'pullet', 'laying hen', 'rooster'],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ages: ['unknown', 'under 4 weeks', '4-16 weeks', '16-32 weeks', 'adult layer age', 'older adult'],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>durations: ['today', 'less than 24 hours', '1-3 days', 'more than 3 days'],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>trajectories: ['stable', 'worsening', 'improving'],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>contexts: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'multipleAffected', label: 'Multiple birds are affected' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'recentBirds', label: 'New or returning birds were added recently' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'suddenDeaths', label: 'There have been sudden unexplained deaths' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'eggDrop', label: 'There is a sudden drop in egg production or egg quality' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'wildWaterfowl', label: 'Birds had exposure to wild waterfowl / ponds' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'mosquitoes', label: 'Heavy mosquito exposure / summer insect pressure' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'dampCoop', label: 'Coop is damp, poorly ventilated, or musty' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'hotWeather', label: 'Recent major heat exposure' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'coldWeather', label: 'Recent major cold exposure' }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>categories: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'respiratory', label: 'Respiratory / head / airway' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'neurologic', label: 'Neurologic / paralysis / coordination' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'droppings', label: 'Droppings / gut / appetite' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'reproductive', label: 'Egg / abdomen / laying' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'skinFoot', label: 'Skin / external parasites / foot / injuries' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'cropVent', label: 'Crop / vent / chick specific' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'general', label: 'General weakness / wasting / other' }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>symptoms: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'gasping', label: 'Open-mouth breathing or gasping', categories: ['respiratory'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'coughing', label: 'Coughing, sneezing, or wet breathing sounds', categories: ['respiratory'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'neckExtension', label: 'Neck extended forward or upward to breathe', categories: ['respiratory'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'bloodyMucus', label: 'Bloody mucus, blood in mouth, or blood splatter from coughing', categories: ['respiratory'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'cheesyThroat', label: 'Cheesy plug or plaques in throat / airway', categories: ['respiratory'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'nasalDischarge', label: 'Nasal discharge', categories: ['respiratory'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'foulOdor', label: 'Foul-smelling facial or nasal discharge', categories: ['respiratory'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'facialSwelling', label: 'Severe swelling around eyes / face / wattles', categories: ['respiratory'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'bubblyEye', label: 'Foamy or bubbly eye', categories: ['respiratory'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'purpleComb', label: 'Purple, blue, or very dark comb / wattles', categories: ['respiratory', 'general'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'headEdema', label: 'Marked head / eyelid swelling or bruised appearance', categories: ['respiratory', 'general'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'twistedNeck', label: 'Twisted neck / stargazing / torticollis', categories: ['neurologic'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'tremors', label: 'Tremors, shaking, or poor coordination', categories: ['neurologic'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'flaccidNeck', label: 'Flaccid neck / limberneck', categories: ['neurologic'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'cannotStand', label: 'Unable to stand or walk', categories: ['neurologic', 'general'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'splitsLegs', label: 'One leg forward and one back / “doing the splits”', categories: ['neurologic'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'grayEye', label: 'Gray or pearly eye / odd pupil shape', categories: ['neurologic'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'wateryGreenDroppings', label: 'Bright watery green droppings', categories: ['droppings'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'bloodyDroppings', label: 'Bloody droppings', categories: ['droppings'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'wateryDroppings', label: 'Watery droppings', categories: ['droppings'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'whiteDiarrhea', label: 'White chalky diarrhea / pasty vent stool', categories: ['droppings', 'cropVent'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'hunched', label: 'Hunched, fluffed, droopy posture', categories: ['droppings', 'general'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'weightLoss', label: 'Weight loss / wasting / thin keel', categories: ['droppings', 'general'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'notEating', label: 'Not eating', categories: ['droppings', 'general'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'notDrinking', label: 'Not drinking', categories: ['droppings', 'general'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'extremeThirst', label: 'Extreme thirst', categories: ['droppings', 'reproductive'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'straining', label: 'Straining, repeated nest-box effort, or trying to poop', categories: ['reproductive'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'wideStance', label: 'Wide stance or waddling', categories: ['reproductive'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'hardEggFeel', label: 'Possible hard egg felt low in abdomen', categories: ['reproductive'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'penguinPosture', label: 'Penguin-like upright posture', categories: ['reproductive'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'waterBelly', label: 'Squishy fluid-filled abdomen / water belly', categories: ['reproductive'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'lashEgg', label: 'Passed a lash egg or rubbery foul-smelling mass', categories: ['reproductive'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'thinShells', label: 'Thin, wrinkled, soft, or misshapen eggs', categories: ['reproductive'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'falseLayerPattern', label: 'Looks healthy but never lays normal eggs / possible false layer', categories: ['reproductive'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'swollenFoot', label: 'Swollen footpad, black scab, or obvious bumblefoot', categories: ['skinFoot'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'swollenHocks', label: 'Swollen hocks / joints / tendon area', categories: ['skinFoot'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'dirtyVentMites', label: 'Dirty vent feathers or visible tiny moving specks', categories: ['skinFoot'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'scalyLegs', label: 'Crusty, lifted, thickened, or lumpy leg scales', categories: ['skinFoot'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'skinScabs', label: 'Wart-like scabs on comb, wattles, or face', categories: ['skinFoot'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'wound', label: 'Visible wound, puncture, or bleeding injury', categories: ['skinFoot'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'hardCropMorning', label: 'Hard crop that does not empty overnight', categories: ['cropVent'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'sourCrop', label: 'Squishy foul-smelling crop', categories: ['cropVent'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'ventDischarge', label: 'Foul-smelling vent discharge / vent gleet', categories: ['cropVent'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'pastyButt', label: 'Vent blocked with dried stool in a chick', categories: ['cropVent'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'paleComb', label: 'Pale, shrunken, or anemic-looking comb', categories: ['general', 'skinFoot'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'collapse', label: 'Collapse / shock / unresponsive', categories: ['general'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'coldDamage', label: 'Blackened comb or wattles from cold / frostbite', categories: ['general', 'skinFoot'] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'featherLossBullying', label: 'Feather loss, picked skin, hiding, or bullying', categories: ['general', 'skinFoot'] }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>education: {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>dailyCare: [</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{</p>
+<p class="p1"><span class="Apple-converted-space">            </span>title: 'Brooder basics',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>body: 'Start chicks around 95°F in the first week and reduce by about 5°F each week. Use dry bedding, avoid cedar shavings, and prioritize water access immediately after arrival.'</p>
+<p class="p1"><span class="Apple-converted-space">          </span>},</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{</p>
+<p class="p1"><span class="Apple-converted-space">            </span>title: 'Daily flock observation',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>body: 'Use appetite, posture, droppings, breathing, gait, egg production, and flock behavior as your baseline. A sudden shift in eggs or multiple birds acting ill matters.'</p>
+<p class="p1"><span class="Apple-converted-space">          </span>},</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{</p>
+<p class="p1"><span class="Apple-converted-space">            </span>title: 'Biosecurity basics',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>body: 'Quarantine new birds, reduce visitor traffic, clean droppings and spilled feed, limit wildlife waterfowl contact, and act quickly when multiple birds get sick at once.'</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>diseaseFamilies: [</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{</p>
+<p class="p1"><span class="Apple-converted-space">            </span>title: 'High-risk respiratory and reportable patterns',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>body: 'HPAI and virulent Newcastle move higher when there is sudden death, purple comb, severe swelling, gasping, neurologic signs, or flock-wide spread. ILT stands out for bloody mucus and neck extension. IBV stands out when respiratory signs pair with egg changes or false-layer clues.'</p>
+<p class="p1"><span class="Apple-converted-space">          </span>},</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{</p>
+<p class="p1"><span class="Apple-converted-space">            </span>title: 'Neurologic and paralysis patterns',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>body: 'Marek’s rises with younger birds, gray eye, and classic splits posture. Avian encephalomyelitis rises in chicks with tremors. Botulism is more consistent with flaccid neck and weakness rather than a twisted neck.'</p>
+<p class="p1"><span class="Apple-converted-space">          </span>},</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{</p>
+<p class="p1"><span class="Apple-converted-space">            </span>title: 'Gut and parasite patterns',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>body: 'Coccidiosis rises with bloody droppings, hunched posture, and young age. Pullorum / chick salmonellosis rises with white diarrhea and pasty vent in chicks. External parasites fit dirty vent feathers, pale combs, or scaly legs.'</p>
+<p class="p1"><span class="Apple-converted-space">          </span>},</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{</p>
+<p class="p1"><span class="Apple-converted-space">            </span>title: 'Reproductive and abdominal patterns',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>body: 'Egg binding fits straining, wide stance, and a lower abdominal egg feel. Egg yolk peritonitis or salpingitis fit water belly, penguin stance, slow movement, and lash eggs. IBV and EDS-style problems rise when shell quality changes dominate.'</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>management: [</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'Bumblefoot is more likely with footpad swelling, black scab, and lameness than with generalized weakness.',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'Sour or impacted crop is more likely when the crop is still hard or foul-smelling by morning.',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'Vent gleet fits foul-smelling vent discharge rather than a simple laying issue.',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'Frostbite fits dark damaged comb or wattles after cold exposure.',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'Bullying fits feather loss, hiding, and skin injury without a strong disease pattern.'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>]</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const DIAGNOSES = [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'hpai_vnd',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label: 'HPAI / virulent Newcastle style flock emergency',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score(data, s) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.multipleAffected) score += 3;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.suddenDeaths) score += 5;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('gasping')) score += 4;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('purpleComb')) score += 4;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('headEdema')) score += 4;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('twistedNeck') || s.has('tremors')) score += 3;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('wateryGreenDroppings')) score += 3;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.wildWaterfowl) score += 2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence(score) { return score &gt;= 14 ? 'Very high concern' : score &gt;= 10 ? 'Higher match' : 'Possible match'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>why(data, s) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const notes = [];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.suddenDeaths) notes.push('sudden deaths in the flock');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('purpleComb')) notes.push('dark or cyanotic comb / wattles');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('gasping')) notes.push('severe respiratory effort');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('twistedNeck') || s.has('tremors')) notes.push('neurologic signs');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('wateryGreenDroppings')) notes.push('watery green droppings');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return 'This ranks high because of ' + notes.join(', ') + '.';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>matches: ['Highly Pathogenic Avian Influenza', 'Virulent Newcastle disease'],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>monitor: 'Watch for rapid flock spread, more sudden deaths, worsening respiratory distress, neurologic changes, and head swelling.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'ilt',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label: 'Infectious laryngotracheitis pattern',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score(data, s) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('bloodyMucus')) score += 6;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('neckExtension')) score += 5;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('gasping')) score += 3;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('cheesyThroat')) score += 4;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('coughing')) score += 2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence(score) { return score &gt;= 12 ? 'Higher match' : 'Possible match'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>why() { return 'Bloody mucus and the hand-pump neck extension pattern are the strongest clues here.'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>matches: ['Infectious laryngotracheitis'],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>monitor: 'Watch for more blood, worsening airway blockage, and severe labored breathing.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'ibv',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label: 'Infectious bronchitis pattern',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score(data, s) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('coughing')) score += 3;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('nasalDischarge')) score += 1;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.eggDrop) score += 3;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('thinShells')) score += 5;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('falseLayerPattern')) score += 4;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('extremeThirst')) score += 2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('wateryDroppings')) score += 2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.birdType === 'laying hen' || data.birdType === 'pullet') score += 1;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence(score) { return score &gt;= 11 ? 'Higher match' : score &gt;= 7 ? 'Moderate match' : 'Possible match'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>why() { return 'Respiratory signs plus shell quality changes, false-layer clues, or nephritis-style thirst shift this higher.'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>matches: ['Infectious bronchitis virus'],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>monitor: 'Watch for worsening shell changes, wet breathing sounds, more thirst, and flock-wide drop in production.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'mg_ms',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label: 'Mycoplasma gallisepticum / synoviae pattern',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score(data, s) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('bubblyEye')) score += 5;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('coughing')) score += 2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('nasalDischarge')) score += 2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('swollenHocks')) score += 4;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('swollenFoot')) score += 2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.multipleAffected) score += 1;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence(score) { return score &gt;= 10 ? 'Higher match' : score &gt;= 6 ? 'Moderate match' : 'Possible match'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>why() { return 'Bubbly eye points toward MG, while swollen joints or hocks point more toward MS.'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>matches: ['Mycoplasma gallisepticum', 'Mycoplasma synoviae'],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>monitor: 'Watch for clicking breathing, more eye foam, swollen joints, and reduced mobility.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'coryza',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label: 'Infectious coryza pattern',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score(data, s) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('foulOdor')) score += 6;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('facialSwelling')) score += 5;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('nasalDischarge')) score += 2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.dampCoop) score += 1;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence(score) { return score &gt;= 10 ? 'Higher match' : 'Possible match'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>why() { return 'Severe facial swelling plus a rotten or foul-smelling discharge is the classic differentiator for coryza.'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>matches: ['Infectious coryza'],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>monitor: 'Watch for plugged nostrils, eyes swollen shut, more birds with the same odor, and worsening facial swelling.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'coccidiosis',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label: 'Coccidiosis / intestinal hemorrhagic pattern',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score(data, s) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('bloodyDroppings')) score += 6;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('hunched')) score += 3;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('weightLoss')) score += 2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('notEating')) score += 2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.birdAge === 'under 4 weeks' || data.birdAge === '4-16 weeks') score += 3;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.birdType === 'chick' || data.birdType === 'growing bird') score += 2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence(score) { return score &gt;= 11 ? 'Higher match' : score &gt;= 7 ? 'Moderate match' : 'Possible match'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>why() { return 'Bloody droppings, hunched droopy posture, and young age push coccidiosis much higher.'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>matches: ['Coccidiosis'],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>monitor: 'Watch for worsening blood in stool, dehydration, rapid decline, and more affected chicks.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'pullorum_typhoid',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label: 'Salmonellosis pattern (Pullorum / fowl typhoid)',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score(data, s) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('whiteDiarrhea') || s.has('pastyButt')) score += 5;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.birdType === 'chick' || data.birdAge === 'under 4 weeks') score += 3;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('paleComb')) score += 2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('suddenDeaths')) score += 2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('hunched')) score += 1;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence(score) { return score &gt;= 9 ? 'Higher match' : 'Possible match'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>why(data) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return data.birdType === 'chick' || data.birdAge === 'under 4 weeks'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>? 'White diarrhea or pasty vent in chicks is much more specific for Pullorum-style disease.'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>: 'Pale comb, wasting, or sudden deaths keep salmonella-type disease on the list.';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>matches: ['Pullorum disease', 'Fowl typhoid'],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>monitor: 'Watch for blocked vent in chicks, more weakness, pale combs, and spread through the group.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'mareks',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label: 'Marek’s disease pattern',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score(data, s) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('splitsLegs')) score += 6;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('grayEye')) score += 5;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('cannotStand')) score += 3;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.birdAge === '4-16 weeks' || data.birdAge === '16-32 weeks') score += 3;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.birdType === 'growing bird' || data.birdType === 'pullet') score += 2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence(score) { return score &gt;= 11 ? 'Higher match' : score &gt;= 7 ? 'Moderate match' : 'Possible match'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>why() { return 'Classic splits posture or gray eye are much more specific for Marek’s than general weakness alone.'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>matches: ['Marek’s disease'],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>monitor: 'Watch for progressive paralysis, one-sided leg changes, gray eye, and weight loss while the bird stays alert.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'leukosis',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label: 'Lymphoid leukosis / wasting tumor pattern',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score(data, s) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('weightLoss')) score += 3;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('paleComb')) score += 3;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('waterBelly')) score += 3;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.birdAge === 'older adult' || data.birdAge === 'adult layer age') score += 3;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (!s.has('splitsLegs') &amp;&amp; !s.has('grayEye')) score += 1;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence(score) { return score &gt;= 9 ? 'Moderate match' : 'Possible match'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>why() { return 'Older age with fading, pale comb, and abdominal enlargement fits leukosis better than classic Marek’s paralysis.'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>matches: ['Lymphoid leukosis', 'Reticuloendotheliosis'],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>monitor: 'Watch for progressive wasting, enlarged abdomen, and chronic decline without the classic Marek’s leg pattern.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'avian_enceph',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label: 'Avian encephalomyelitis pattern',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score(data, s) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('tremors')) score += 5;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('twistedNeck')) score += 1;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.birdType === 'chick' || data.birdAge === 'under 4 weeks') score += 4;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence(score) { return score &gt;= 8 ? 'Moderate match' : 'Possible match'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>why() { return 'Young chicks with tremors and poor coordination fit avian encephalomyelitis more than adult neurologic disease.'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>matches: ['Avian encephalomyelitis'],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>monitor: 'Watch for tremor progression, poor coordination, and whether chicks of the same age begin showing similar signs.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'botulism',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label: 'Botulism / limberneck pattern',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score(data, s) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('flaccidNeck')) score += 6;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('cannotStand')) score += 2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (!s.has('twistedNeck')) score += 1;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence(score) { return score &gt;= 8 ? 'Moderate match' : 'Possible match'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>why() { return 'A floppy neck fits botulism better than a rigid twisted neck or classic torticollis pattern.'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>matches: ['Botulism'],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>monitor: 'Watch for progression to flaccid weakness in legs and wings and inability to hold the head up.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'egg_binding',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label: 'Egg binding / hypocalcemia pattern',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score(data, s) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.birdType === 'laying hen') score += 3;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('straining')) score += 4;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('wideStance')) score += 3;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('hardEggFeel')) score += 5;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('purpleComb')) score += 1;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence(score) { return score &gt;= 11 ? 'Higher match' : score &gt;= 7 ? 'Moderate match' : 'Possible match'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>why(data) { return data.birdType === 'laying hen' ? 'Straining, waddling, and a palpable lower egg are strongest in a laying hen.' : 'This pattern falls if the bird type does not fit an active layer.'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>matches: ['Egg binding', 'Hypocalcemia-related dystocia'],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>monitor: 'Watch for worsening straining, inability to stand, collapse, or clear evidence of a retained egg.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'peritonitis',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label: 'Salpingitis / egg yolk peritonitis pattern',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score(data, s) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.birdType === 'laying hen') score += 3;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('waterBelly')) score += 5;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('penguinPosture')) score += 4;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('lashEgg')) score += 5;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('weightLoss')) score += 1;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence(score) { return score &gt;= 12 ? 'Higher match' : score &gt;= 8 ? 'Moderate match' : 'Possible match'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>why() { return 'Water-belly abdomen, penguin posture, and lash egg history strongly fit oviduct infection or egg yolk peritonitis.'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>matches: ['Salpingitis', 'Egg yolk peritonitis', 'Ascites / water belly'],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>monitor: 'Watch for worsening abdominal distension, foul reproductive material, slower movement, and appetite loss.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'bumblefoot',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label: 'Bumblefoot / pododermatitis pattern',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score(data, s) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('swollenFoot')) score += 7;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('cannotStand')) score += 1;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence(score) { return score &gt;= 7 ? 'Higher match' : 'Possible match'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>why() { return 'A localized swollen footpad or black scab is one of the more specific signs in the app.'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>matches: ['Bumblefoot'],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>monitor: 'Watch for drainage, worsening swelling, heat, and infection extending higher up the leg.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'parasites',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label: 'External parasite pattern',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score(data, s) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('dirtyVentMites')) score += 5;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('scalyLegs')) score += 5;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('paleComb')) score += 2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence(score) { return score &gt;= 8 ? 'Higher match' : 'Possible match'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>why() { return 'Dirty vent feathers, moving specks, or thick crusty legs are much more specific for mites than for systemic disease.'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>matches: ['Northern fowl mites', 'Red mites', 'Scaly leg mites'],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>monitor: 'Watch for anemia, worsening crusting, feather damage, and signs worse at night.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'fowlpox',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label: 'Fowlpox pattern',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score(data, s) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('skinScabs')) score += 6;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.mosquitoes) score += 2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('cheesyThroat')) score += 2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence(score) { return score &gt;= 8 ? 'Moderate match' : 'Possible match'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>why() { return 'Comb or facial scabs, especially with mosquito exposure, fit dry fowlpox more than other disease families.'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>matches: ['Fowlpox'],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>monitor: 'Watch for more scabs, spread through the flock, or mouth / throat lesions that interfere with eating.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'cropVent',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label: 'Crop or vent management disorder',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score(data, s) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('hardCropMorning')) score += 5;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('sourCrop')) score += 5;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('ventDischarge')) score += 4;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('pastyButt')) score += 4;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.birdType === 'chick' &amp;&amp; s.has('pastyButt')) score += 2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence(score) { return score &gt;= 8 ? 'Moderate match' : 'Possible match'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>why() { return 'Morning crop findings or vent-specific discharge fit management and local tract issues more than systemic infectious disease.'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>matches: ['Impacted crop', 'Sour crop', 'Vent gleet', 'Pasty butt'],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>monitor: 'Watch whether the crop empties overnight, whether the vent remains blocked, and whether the bird keeps eating and drinking.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'stress_management',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>label: 'Weather stress / bullying / management issue',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score(data, s) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.hotWeather) score += 2;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (data.coldWeather &amp;&amp; s.has('coldDamage')) score += 4;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('featherLossBullying')) score += 5;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.has('collapse') &amp;&amp; data.hotWeather) score += 3;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>confidence(score) { return score &gt;= 7 ? 'Moderate match' : 'Possible match'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>why() { return 'Environmental exposure or flock aggression can explain some patterns without a primary infectious disease.'; },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>matches: ['Heat stress', 'Frostbite', 'Cannibalism / bullying'],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>monitor: 'Watch for recurrence after environmental correction, ongoing aggression, or signs that suggest an infectious cause instead.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function init() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>fillSelect('birdType', APP.birdTypes);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>fillSelect('birdAge', APP.ages);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>fillSelect('duration', APP.durations);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>fillSelect('trajectory', APP.trajectories);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderCheckboxGroup('contextContainer', APP.contexts, 'context');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderCategoryButtons();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderSymptoms();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderLearning();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderEmptyResults();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderHistory();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function fillSelect(id, items) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const el = document.getElementById(id);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>el.innerHTML = items.map(v =&gt; `&lt;option value="${escapeHtml(v)}"&gt;${escapeHtml(titleCase(v))}&lt;/option&gt;`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderCheckboxGroup(containerId, items, name) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const container = document.getElementById(containerId);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>container.innerHTML = items.map(item =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label class="checkbox-label"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="checkbox" data-role="${name}" value="${escapeHtml(item.id)}" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;${escapeHtml(item.label)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderCategoryButtons() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const container = document.getElementById('categoryContainer');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>container.innerHTML = APP.categories.map((item, idx) =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label class="checkbox-label"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="radio" name="primaryCategory" value="${escapeHtml(item.id)}" ${idx === 0 ? 'checked' : ''} onchange="renderSymptoms()" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;${escapeHtml(item.label)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderSymptoms() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const category = document.querySelector('input[name="primaryCategory"]:checked')?.value || APP.categories[0].id;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const core = APP.symptoms.filter(s =&gt; s.categories.includes(category));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const universal = APP.symptoms.filter(s =&gt; ['general'].some(cat =&gt; s.categories.includes(cat)) &amp;&amp; !core.some(c =&gt; c.id === s.id));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const extras = category === 'respiratory' ? ['purpleComb','headEdema','wateryGreenDroppings','twistedNeck'] : [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const extraSymptoms = APP.symptoms.filter(s =&gt; extras.includes(s.id) &amp;&amp; !core.some(c =&gt; c.id === s.id));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const list = [...core, ...extraSymptoms, ...universal].slice(0, 20);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('symptomContainer').innerHTML = list.map(item =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label class="checkbox-label"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="checkbox" data-role="symptom" value="${escapeHtml(item.id)}" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;${escapeHtml(item.label)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function getSelections() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const data = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>birdType: document.getElementById('birdType').value,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>birdAge: document.getElementById('birdAge').value,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>duration: document.getElementById('duration').value,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>trajectory: document.getElementById('trajectory').value,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>category: document.querySelector('input[name="primaryCategory"]:checked')?.value || 'general',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>symptoms: [...document.querySelectorAll('input[data-role="symptom"]:checked')].map(n =&gt; n.value)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>[...document.querySelectorAll('input[data-role="context"]:checked')].forEach(n =&gt; data[n.value] = true);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>APP.contexts.forEach(c =&gt; { if (!(c.id in data)) data[c.id] = false; });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return data;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function playChickenSound() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const sound = document.getElementById('chickenSound');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!sound) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>sound.currentTime = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>sound.play().catch(() =&gt; {});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function runAssessment() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>playChickenSound();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const data = getSelections();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const result = evaluateAssessment(data);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveHistory(data, result);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderResults(data, result);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>navigate('results');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function evaluateAssessment(data) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const s = new Set(data.symptoms);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const urgentFlags = [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (s.has('gasping')) urgentFlags.push('severe breathing effort');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (s.has('bloodyMucus')) urgentFlags.push('bloody respiratory discharge');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (s.has('collapse')) urgentFlags.push('collapse or shock');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (data.suddenDeaths) urgentFlags.push('sudden flock deaths');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (s.has('cannotStand') &amp;&amp; (s.has('twistedNeck') || s.has('flaccidNeck') || s.has('splitsLegs'))) urgentFlags.push('major neurologic impairment');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (s.has('wound')) urgentFlags.push('traumatic injury');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>let level = 'Soon';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let title = 'Monitor closely';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let reason = 'The pattern is concerning and should be followed closely.';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let actions = [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'Move the bird to a calm observation setup if needed.',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'Track water intake, droppings, posture, and breathing over the next several hours.',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'Re-run the checker if new signs appear.'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!data.symptoms.length) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>level = 'Routine';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>title = 'No symptom pattern selected';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>reason = 'Select symptoms to generate a more specific ranking.';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>actions = [</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'Choose the signs you are actually seeing.',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'Use bird type and age because they change the differential list.',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'Open Care &amp; Learning for general flock reference.'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else if (urgentFlags.length || (data.multipleAffected &amp;&amp; (s.has('gasping') || s.has('twistedNeck') || s.has('purpleComb')))) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>level = 'Emergency';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>title = 'Emergency response needed';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>reason = 'This pattern includes ' + urgentFlags.join(', ') + ', which raises concern for a life-threatening bird emergency or a flock-level outbreak.';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>actions = [</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'Limit movement of birds, people, and equipment if more than one bird is involved.',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'Separate the affected bird only as needed for safety and observation.',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'Seek veterinary or poultry-health guidance right away.',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'If there are multiple sudden deaths or a severe respiratory / neurologic flock event, treat it as a potential reportable outbreak until ruled out.'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else if (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>s.has('notEating') &amp;&amp; s.has('notDrinking') ||</p>
+<p class="p1"><span class="Apple-converted-space">        </span>s.has('bloodyDroppings') ||</p>
+<p class="p1"><span class="Apple-converted-space">        </span>s.has('straining') ||</p>
+<p class="p1"><span class="Apple-converted-space">        </span>s.has('waterBelly') ||</p>
+<p class="p1"><span class="Apple-converted-space">        </span>s.has('cannotStand') ||</p>
+<p class="p1"><span class="Apple-converted-space">        </span>data.trajectory === 'worsening'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>level = 'Urgent';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>title = 'Urgent same-day follow-up';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>reason = 'This pattern includes same-day concerns such as worsening illness, bloody droppings, inability to stand, reproductive distress, or failure to eat and drink.';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>actions = [</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'Move the bird to a clean, calm setup with easy water access.',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'Check whether the bird is drinking, passing droppings, and able to remain upright.',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'Plan same-day veterinary or poultry-health follow-up, especially in chicks or laying hens with abdominal signs.'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const differentials = DIAGNOSES</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.map(d =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const score = Math.max(0, d.score(data, s));</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>id: d.id,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>label: d.label,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>score,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>confidence: d.confidence(score),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>why: d.why(data, s),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>matches: d.matches,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>monitor: d.monitor</p>
+<p class="p1"><span class="Apple-converted-space">          </span>};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>})</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.filter(d =&gt; d.score &gt; 0)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.sort((a, b) =&gt; b.score - a.score)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.slice(0, 5);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!differentials.length &amp;&amp; data.symptoms.length) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>differentials.push({</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id: 'general',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>label: 'General illness / mixed pattern',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>score: 3,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>confidence: 'Low-specificity pattern',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>why: 'The selected signs do not cluster strongly into one disease family, so the app is keeping the result broad.',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>matches: ['General illness', 'Management issue', 'Mixed or early disease presentation'],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>monitor: 'Watch for new differentiating signs such as eye foam, foul odor, green droppings, shell changes, lash egg, gray eye, or bloody mucus.'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const contextNotes = [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (data.birdType === 'chick') contextNotes.push('Chick selected: young-bird conditions such as coccidiosis, Pullorum, avian encephalomyelitis, and pasty butt rise higher.');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (data.birdType === 'laying hen') contextNotes.push('Laying hen selected: egg-binding, salpingitis, peritonitis, shell-quality disorders, and egg-drop patterns carry more weight.');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (data.birdType === 'pullet' || data.birdType === 'growing bird') contextNotes.push('Growing-bird age raises Marek’s and some early respiratory / intestinal patterns.');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (data.birdAge === 'older adult') contextNotes.push('Older age pushes chronic wasting and leukosis-style patterns higher than juvenile neurologic disease.');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (data.multipleAffected) contextNotes.push('Multiple birds affected: contagious flock diseases become much more important in the ranking.');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (data.recentBirds) contextNotes.push('Recent new birds: contagious respiratory and enteric introductions move higher.');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (data.eggDrop) contextNotes.push('Egg drop selected: IBV, EDS-type, and reproductive disorders rank higher.');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (data.hotWeather) contextNotes.push('Heat exposure adds weight to environmental stress patterns.');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (data.coldWeather) contextNotes.push('Cold exposure adds weight to frostbite or weather-related stress.');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!contextNotes.length) contextNotes.push('Age, bird type, and symptom combinations still influence the scoring behind the scenes.');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const selectedSymptoms = data.symptoms.map(id =&gt; APP.symptoms.find(sy =&gt; sy.id === id)?.label || id);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>return { level, title, reason, actions, differentials, contextNotes, selectedSymptoms };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderResults(data, result) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('resultsPrimary').innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card level-card level-${escapeHtml(result.level)}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="tag tag-${escapeHtml(result.level)}"&gt;${escapeHtml(result.title)}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;${escapeHtml(result.level)}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p&gt;&lt;strong&gt;Why this level:&lt;/strong&gt; ${escapeHtml(result.reason)}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="alert ${result.level === 'Emergency' ? 'alert-warning' : 'alert-info'}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;Immediate next steps&lt;/strong&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;ul&gt;${result.actions.map(a =&gt; `&lt;li&gt;${escapeHtml(a)}&lt;/li&gt;`).join('')}&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="pill-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="pill"&gt;Bird type: ${escapeHtml(titleCase(data.birdType))}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="pill"&gt;Age: ${escapeHtml(titleCase(data.birdAge))}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="pill"&gt;Duration: ${escapeHtml(titleCase(data.duration))}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="pill"&gt;Trend: ${escapeHtml(titleCase(data.trajectory))}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Selected symptoms&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;ul&gt;${result.selectedSymptoms.length ? result.selectedSymptoms.map(s =&gt; `&lt;li&gt;${escapeHtml(s)}&lt;/li&gt;`).join('') : '&lt;li&gt;No symptoms selected&lt;/li&gt;'}&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const diffHtml = result.differentials.map(d =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="diagnosis-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="diagnosis-head"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;${escapeHtml(d.label)}&lt;/strong&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="confidence-chip"&gt;${escapeHtml(d.confidence)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="score-track"&gt;&lt;div class="score-fill" style="width:${Math.min(100, d.score * 8)}%"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="small"&gt;&lt;strong&gt;Why it ranked:&lt;/strong&gt; ${escapeHtml(d.why)}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="small"&gt;&lt;strong&gt;Possible matches:&lt;/strong&gt; ${escapeHtml(d.matches.join(', '))}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="small"&gt;&lt;strong&gt;Watch next:&lt;/strong&gt; ${escapeHtml(d.monitor)}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('resultsSecondary').innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Ranked likely patterns&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="diagnosis-list"&gt;${diffHtml}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Why age and bird type changed the result&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;ul&gt;${result.contextNotes.map(n =&gt; `&lt;li&gt;${escapeHtml(n)}&lt;/li&gt;`).join('')}&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderEmptyResults() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('resultsPrimary').innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card level-card level-Routine"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="tag tag-Routine"&gt;No assessment yet&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Run the symptom checker&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p&gt;Once you submit an assessment, this page will show urgency plus a ranked list of likely disease or management patterns.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('resultsSecondary').innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;What changed in this rebuild&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;li&gt;Much larger symptom library&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;li&gt;More disease-specific differentiators&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;li&gt;Age and bird-type weighting&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;li&gt;Separate urgency and differential ranking&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderLearning() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const wrap = document.getElementById('learnContent');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>wrap.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="section-heading"&gt;Daily care and prevention&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>${APP.education.dailyCare.map(item =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h3&gt;${escapeHtml(item.title)}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;${escapeHtml(item.body)}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="section-heading"&gt;Disease pattern education&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>${APP.education.diseaseFamilies.map(item =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h3&gt;${escapeHtml(item.title)}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;${escapeHtml(item.body)}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="section-heading"&gt;Management and common problems&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;ul&gt;${APP.education.management.map(item =&gt; `&lt;li&gt;${escapeHtml(item)}&lt;/li&gt;`).join('')}&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveHistory(data, result) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const item = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ts: new Date().toLocaleString(),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>level: result.level,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>birdType: data.birdType,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>birdAge: data.birdAge,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>topMatch: result.differentials[0]?.label || 'General pattern',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>symptoms: result.selectedSymptoms</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const current = readHistory();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>current.unshift(item);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem(STORAGE_KEY, JSON.stringify(current.slice(0, 40)));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderHistory();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function readHistory() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>catch { return []; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderHistory() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const items = readHistory();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const wrap = document.getElementById('historyList');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!items.length) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>wrap.innerHTML = '&lt;div class="history-item"&gt;No saved assessments yet.&lt;/div&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>wrap.innerHTML = items.map(item =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="history-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="history-meta"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;${escapeHtml(item.ts)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;${escapeHtml(item.level)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;&lt;strong&gt;${escapeHtml(item.topMatch)}&lt;/strong&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="small muted"&gt;${escapeHtml(titleCase(item.birdType))} · ${escapeHtml(titleCase(item.birdAge))}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="small muted"&gt;${escapeHtml((item.symptoms || []).slice(0, 4).join(', '))}${(item.symptoms || []).length &gt; 4 ? '…' : ''}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function clearHistory() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.removeItem(STORAGE_KEY);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderHistory();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function resetChecker() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('birdType').value = 'unknown';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('birdAge').value = 'unknown';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('duration').value = 'today';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('trajectory').value = 'stable';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.querySelectorAll('input[data-role="context"]').forEach(i =&gt; i.checked = false);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.querySelectorAll('input[name="primaryCategory"]')[0].checked = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderSymptoms();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.querySelectorAll('input[data-role="symptom"]').forEach(i =&gt; i.checked = false);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function navigate(viewId) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.querySelectorAll('.view').forEach(v =&gt; v.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.querySelectorAll('nav button').forEach(b =&gt; b.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('view-' + viewId).classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('nav-' + viewId).classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (viewId === 'history') renderHistory();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>window.scrollTo({ top: 0, behavior: 'smooth' });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function titleCase(value) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return String(value).split(' ').map(part =&gt; part.charAt(0).toUpperCase() + part.slice(1)).join(' ');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function escapeHtml(value) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return String(value)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replaceAll('&amp;', '&amp;amp;')</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replaceAll('&lt;', '&amp;lt;')</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replaceAll('&gt;', '&amp;gt;')</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replaceAll('"', '&amp;quot;')</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replaceAll("'", '&amp;#39;');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>init();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>

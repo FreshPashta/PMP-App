@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>tests</title>
+    <script src="data.js"></script>
+    <style>
+        body { font-family: sans-serif; }
+        .pass { color: green; }
+        .fail { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Triage Logic Tests</h1>
+    <ul id="results"></ul>
+
+    <script>
+        const results = document.getElementById('results');
+
+        function assertEqual(name, actual, expected) {
+            const li = document.createElement('li');
+            if (actual === expected) {
+                li.className = 'pass';
+                li.innerText = `PASS: ${name}`;
+            } else {
+                li.className = 'fail';
+                li.innerText = `FAIL: ${name}. Expected ${expected}, got ${actual}`;
+            }
+            results.appendChild(li);
+        }
+
+        // Test 1: Open Mouth Breathing -> Emergency
+        const test1 = APP_DATA.evaluateTriage({
+            symptoms: ['open_mouth_breathing']
+        });
+        assertEqual('Open Mouth Breathing should be Emergency', test1.level, 'Emergency');
+
+        // Test 2: Normal / No symptoms -> Routine
+        const test2 = APP_DATA.evaluateTriage({
+            symptoms: []
+        });
+        assertEqual('No symptoms should be Routine', test2.level, 'Routine');
+
+        // Test 3: Worsening Lethargy -> Urgent
+        const test3 = APP_DATA.evaluateTriage({
+            symptoms: ['lethargy'], trajectory: 'worsening'
+        });
+        assertEqual('Worsening lethargy should be Urgent', test3.level, 'Urgent');
+
+        // Test 4: Straining -> Urgent
+        const test4 = APP_DATA.evaluateTriage({
+            symptoms: ['straining']
+        });
+        assertEqual('Straining without laying should be Urgent', test4.level, 'Urgent');
+        
+        // Test 5: Sudden multiple deaths -> Emergency + Flock Warning
+        const test5 = APP_DATA.evaluateTriage({
+            symptoms: ['sudden_deaths']
+        });
+        assertEqual('Sudden deaths should be Emergency', test5.level, 'Emergency');
+        assertEqual('Sudden deaths should trigger Flock Warning', test5.flockWarning, true);
+
+        // Test 6: Mild Symptom -> Monitor (Soon)
+        const test6 = APP_DATA.evaluateTriage({
+            symptoms: ['hunched']
+        });
+        assertEqual('Mild hunched posture should be Soon (Monitor)', test6.level, 'Soon');
+
+    </script>
+</body>
+</html>
